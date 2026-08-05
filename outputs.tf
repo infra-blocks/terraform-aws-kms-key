@@ -1,4 +1,7 @@
-output "example_output" {
-  value       = local.example_output
-  description = "A useless output that is just an example."
+output "key" {
+  value = aws_kms_key.key
+}
+
+output "alias" {
+  value = aws_kms_alias.key
 }
