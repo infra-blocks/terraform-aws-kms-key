@@ -1,0 +1,43 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowThisAccount",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": ${jsonencode(this_account)}
+      },
+      "Action": [
+        "kms:*"
+      ],
+      "Resource": "*"
+    }%{ if length(decryption_accounts) > 0 },
+    {
+      "Sid": "Decrypt",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": ${jsonencode(decryption_accounts)}
+      },
+      "Action": [
+        "kms:Decrypt",
+        "kms:DescribeKey"
+      ],
+      "Resource": "*"
+    }%{ endif }%{ if length(encryption_accounts) > 0 },
+    {
+      "Sid": "Encrypt",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": ${jsonencode(encryption_accounts)}
+      },
+      "Action": [
+        "kms:Encrypt",
+        "kms:ReEncrypt*",
+        "kms:GenerateDataKey*",
+        "kms:DescribeKey"
+      ],
+      "Resource": "*"
+    }
+    %{ endif }
+  ]
+}
